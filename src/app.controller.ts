@@ -1,5 +1,7 @@
 import { Controller, Get, Post, Body } from '@nestjs/common';
 import { AppService } from './app.service';
+// Intentional error - importing non-existent module
+import { NonExistentModule } from './non-existent-module';
 
 @Controller()
 export class AppController {
@@ -7,11 +9,15 @@ export class AppController {
 
   @Get()
   getHello(): string {
+    // Intentional runtime error - calling undefined method
+    NonExistentModule.doSomething();
     return this.appService.getHello();
   }
 
   @Get('health')
   getHealth(): object {
+    // Intentional runtime error - will crash the application
+    throw new Error('Intentional error for testing PaaS build failures');
     return {
       status: 'OK',
       timestamp: new Date().toISOString(),

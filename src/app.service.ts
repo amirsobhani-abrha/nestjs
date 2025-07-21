@@ -2,15 +2,18 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  getHello(): string {
-    return 'Hello World! This is a simple NestJS application ready for PaaS deployment.';
+  getHello(): number {  // Intentional type error - should return string but declares number
+    return 'Hello World! This is a simple NestJS application ready for PaaS deployment.';  // Returns string instead of number
   }
 
   getVersion(): string {
-    return '1.0.0';
+    // Intentional runtime error - accessing property of undefined
+    const obj = undefined;
+    return obj.version;
   }
 
   getEnvironment(): string {
-    return process.env.NODE_ENV || 'development';
+    // Intentional error - calling non-existent method
+    return process.env.NODE_ENV.invalidMethod() || 'development';
   }
 } 

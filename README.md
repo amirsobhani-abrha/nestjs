@@ -2,6 +2,27 @@
 
 A simple NestJS application designed for PaaS deployment testing.
 
+## ⚠️ DEV BRANCH - INTENTIONAL ERRORS
+
+**This branch contains intentional errors for testing PaaS build failure scenarios!**
+
+### Types of Errors Included:
+- **Syntax Errors**: Missing parentheses, commas, semicolons
+- **Import Errors**: Non-existent modules and packages
+- **Type Errors**: Incorrect TypeScript type declarations
+- **Dependency Errors**: Non-existent npm packages
+- **Runtime Errors**: Code that crashes the application
+- **Compilation Errors**: Various TypeScript compilation issues
+
+### Expected Behavior:
+- ❌ `npm install` will fail (missing dependencies)
+- ❌ `npm run build` will fail (compilation errors)  
+- ❌ `npm run start` will fail (runtime errors)
+- ❌ Docker build will fail
+- ❌ PaaS deployment will fail
+
+Use this branch to test how your PaaS platform handles build and deployment failures.
+
 ## Features
 
 - RESTful API endpoints

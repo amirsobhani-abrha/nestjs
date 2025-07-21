@@ -10,7 +10,8 @@ async function bootstrap() {
   // Use PORT environment variable or default to 3000
   const port = process.env.PORT || 3000;
   
-  await app.listen(port);
+  // Intentional syntax error - missing closing parenthesis
+  await app.listen(port;
   console.log(`Application is running on port ${port}`);
 }
 
